@@ -1,0 +1,21 @@
+[package]
+name = "aspose-tasks-cloud"
+version = "26.6.0"
+edition = "2021"
+description = "Aspose.Tasks Cloud SDK for Rust"
+homepage = "https://products.aspose.cloud/tasks"
+repository = "https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-rust"
+license = "MIT"
+readme = "README.md"
+keywords = ["aspose", "cloud", "tasks", "mpp", "primavera"]
+categories = ["api-bindings"]
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+reqwest = { version = "0.12", features = ["json", "multipart"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["sync"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
