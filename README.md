@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/api-v3.0-lightgrey) [![GitHub license](https://img.shields.io/github/license/aspose-tasks-cloud/aspose-tasks-cloud-rust)](LICENSE)
+![](https://img.shields.io/badge/api-v3.0-lightgrey) [![crates.io](https://img.shields.io/crates/v/aspose-tasks-cloud)](https://crates.io/crates/aspose-tasks-cloud) [![docs.rs](https://img.shields.io/docsrs/aspose-tasks-cloud)](https://docs.rs/aspose-tasks-cloud) [![GitHub license](https://img.shields.io/github/license/aspose-tasks-cloud/aspose-tasks-cloud-rust)](LICENSE)
 
 # Manipulate MS Project Files in Rust via Cloud REST API
 
@@ -39,9 +39,11 @@ Register an account at [Aspose Cloud Dashboard](https://dashboard.aspose.cloud/#
 
 ```toml
 [dependencies]
-aspose-tasks-cloud = "26.6"
+aspose-tasks-cloud = "26.11"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
+
+`tokio` is only needed to run the asynchronous calls of the SDK; the crate itself pulls in everything else. Rust 1.88 or newer is required.
 
 ## Convert MS Project MPP to PDF in Rust
 
@@ -58,7 +60,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         name: "template.mpp".to_string(),
         folder: Some("documents".to_string()),
         storage: None,
-        type_: Some(ReportType::Milestones),
+        type_: ReportType::Milestones,
     };
 
     let pdf_bytes = tasks_api.get_report_pdf(request).await?;
@@ -67,9 +69,18 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+## More Examples
+
+Runnable samples live in the `examples` folder of the repository and read the credentials from the `ASPOSE_TASKS_APP_SID` and `ASPOSE_TASKS_APP_KEY` environment variables:
+
+```sh
+cargo run --example convert_to_pdf -- testData/Project2016.mpp report.pdf
+cargo run --example list_tasks -- Project2016.mpp
+```
+
 ## Running the tests
 
-Integration tests run against the live Aspose.Tasks Cloud API. Create a `testConfig.json` file in the crate root (it is ignored by git):
+Integration tests run against the live Aspose.Tasks Cloud API. They live in the `tests` folder of the git repository (it is not part of the published crate), so clone the repository first. Create a `testConfig.json` file in the crate root (it is ignored by git):
 
 ```json
 {
@@ -88,9 +99,9 @@ cargo test
 
 ## Aspose.Tasks Cloud SDKs in Popular Languages
 
-| .NET | PHP | Python| Node.js | Go |
-|---|---|---|---|---|
-| [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-dotnet) |[GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-php) | [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-python) | [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-node) |[GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-go)|
-| [NuGet](https://www.nuget.org/packages/Aspose.tasks-Cloud/)| [Composer](https://packagist.org/packages/aspose/tasks-cloud-php) | [PIP](https://pypi.org/project/aspose-tasks-cloud/) | [NPM](https://www.npmjs.com/package/@asposecloud/aspose-tasks-cloud) | [Go.Dev](https://pkg.go.dev/github.com/aspose-tasks-cloud/aspose-tasks-cloud-go/) |
+| .NET | PHP | Python| Node.js | Go | Rust |
+|---|---|---|---|---|---|
+| [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-dotnet) |[GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-php) | [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-python) | [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-node) |[GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-go)| [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-rust) |
+| [NuGet](https://www.nuget.org/packages/Aspose.tasks-Cloud/)| [Composer](https://packagist.org/packages/aspose/tasks-cloud-php) | [PIP](https://pypi.org/project/aspose-tasks-cloud/) | [NPM](https://www.npmjs.com/package/@asposecloud/aspose-tasks-cloud) | [Go.Dev](https://pkg.go.dev/github.com/aspose-tasks-cloud/aspose-tasks-cloud-go/) | [crates.io](https://crates.io/crates/aspose-tasks-cloud) · [docs.rs](https://docs.rs/aspose-tasks-cloud) |
 
 [Product Page](https://products.aspose.cloud/tasks/rust) | [Documentation](https://docs.aspose.cloud/display/taskscloud/Home) | [API Reference](https://apireference.aspose.cloud/tasks/) | [Blog](https://blog.aspose.cloud/category/tasks/) | [Free Support](https://forum.aspose.cloud/c/tasks) | [Free Trial](https://dashboard.aspose.cloud/#/apps)

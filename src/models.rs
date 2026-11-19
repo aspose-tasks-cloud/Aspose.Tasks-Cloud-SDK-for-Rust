@@ -5150,7 +5150,7 @@ pub struct LevelingResponse {
     pub affected_task_uids: Option<Vec<i32>>,
 }
 
-/// Provides information for the object link. This is supposed to be an atom:link, therefore it should have all attributes specified here http://tools.ietf.org/html/rfc4287#section-4.2.7
+/// Provides information for the object link. This is supposed to be an atom:link, therefore it should have all attributes specified here <http://tools.ietf.org/html/rfc4287#section-4.2.7>
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct Link {
     /// The \"href\" attribute contains the link's IRI. atom:link elements MUST have an href attribute, whose value MUST be a IRI reference

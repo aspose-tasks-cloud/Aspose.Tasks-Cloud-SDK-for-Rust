@@ -1,0 +1,12 @@
+# Normalize line endings: LF in the index and in every checkout, so clones and
+# the archives built by `cargo package` look the same on any machine and git
+# stops converting them behind the scenes (core.autocrlf).
+* text=auto eol=lf
+
+# Project files and databases used by the integration tests are binary and
+# must never be rewritten.
+*.db binary
+*.mpd binary
+*.mpp binary
+*.mpx binary
+*.mpt binary

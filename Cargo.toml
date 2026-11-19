@@ -1,14 +1,22 @@
 [package]
 name = "aspose-tasks-cloud"
-version = "26.6.0"
+version = "26.11.0"
 edition = "2021"
+# The lowest toolchain the published crate is guaranteed to build with. It is
+# inherited from the dependency graph (icu_* / idna / encoding_rs need 1.88).
+rust-version = "1.88"
 description = "Aspose.Tasks Cloud SDK for Rust"
+documentation = "https://docs.rs/aspose-tasks-cloud"
 homepage = "https://products.aspose.cloud/tasks"
 repository = "https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-rust"
 license = "MIT"
 readme = "README.md"
 keywords = ["aspose", "cloud", "tasks", "mpp", "primavera"]
 categories = ["api-bindings"]
+# The test data (~12 MB) and the integration tests stay in the git repository:
+# they are not needed to build the crate, would blow up the published tarball
+# and the tests cannot run without a local testConfig.json anyway.
+exclude = ["/testData", "/tests", "/.github", "/.gitattributes", "testConfig.json"]
 
 [dependencies]
 chrono = { version = "0.4", features = ["serde"] }

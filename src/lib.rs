@@ -36,14 +36,20 @@
 //! #[tokio::main]
 //! async fn main() -> Result<(), Box<dyn std::error::Error>> {
 //!     let api = TasksApi::from_credentials("AppSid", "AppKey");
-//!     let tasks = api
+//!     let response = api
 //!         .get_tasks(GetTasksRequest {
 //!             name: "project.mpp".to_string(),
 //!             folder: None,
 //!             storage: None,
 //!         })
 //!         .await?;
-//!     println!("{:?}", tasks.tasks);
+//!     let tasks = response
+//!         .tasks
+//!         .and_then(|items| items.task_item)
+//!         .unwrap_or_default();
+//!     for task in tasks {
+//!         println!("{:>5} {}", task.uid.unwrap_or_default(), task.name.unwrap_or_default());
+//!     }
 //!     Ok(())
 //! }
 //! ```
