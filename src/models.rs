@@ -587,7 +587,7 @@ pub struct CalendarException {
         skip_serializing_if = "Option::is_none"
     )]
     pub day_working: Option<bool>,
-    /// The collection of working times that defines the time worked on the weekday.  At least one working time must present, and there can't be more than five.
+    /// The collection of working times that defines the time worked on the weekday. At least one working time must present, and there can't be more than five.
     #[serde(
         rename = "workingTimes",
         alias = "WorkingTimes",
@@ -1159,6 +1159,32 @@ impl std::fmt::Display for CostAccrualType {
         };
         write!(f, "{}", value)
     }
+}
+
+/// Represents the body of a request that creates a new VBA module.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct CreateVbaModuleRequest {
+    /// Gets or sets the name of the VBA module to create.
+    #[serde(
+        rename = "name",
+        alias = "Name",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub name: Option<String>,
+    /// Gets or sets the type of the VBA module to create. Only ProceduralModule and ClassModule can be created; other values are rejected.
+    #[serde(
+        rename = "type",
+        alias = "Type",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub type_: Option<VbaModuleType>,
+    /// Gets or sets the source code to store in the new VBA module.
+    #[serde(
+        rename = "sourceCode",
+        alias = "SourceCode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_code: Option<String>,
 }
 
 /// Specifies the type of a custom field.
@@ -5150,7 +5176,7 @@ pub struct LevelingResponse {
     pub affected_task_uids: Option<Vec<i32>>,
 }
 
-/// Provides information for the object link. This is supposed to be an atom:link, therefore it should have all attributes specified here <http://tools.ietf.org/html/rfc4287#section-4.2.7>
+/// Provides information for the object link. This is supposed to be an atom:link, therefore it should have all attributes specified here http://tools.ietf.org/html/rfc4287#section-4.2.7
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct Link {
     /// The \"href\" attribute contains the link's IRI. atom:link elements MUST have an href attribute, whose value MUST be a IRI reference
@@ -5431,7 +5457,7 @@ pub struct OutlineCodeDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub phonetic_alias: Option<String>,
-    /// Returns List&lt;OutlineValue&gt; Values. The values of the table associated with this outline code.
+    /// Returns List<OutlineValue> Values. The values of the table associated with this outline code.
     #[serde(
         rename = "values",
         alias = "Values",
@@ -5480,7 +5506,7 @@ pub struct OutlineCodeDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub only_table_values_allowed: Option<bool>,
-    /// Returns List&lt;OutlineMask&gt; Masks. The table of entries that define the outline code mask.
+    /// Returns List<OutlineMask> Masks. The table of entries that define the outline code mask.
     #[serde(
         rename = "masks",
         alias = "Masks",
@@ -6138,6 +6164,13 @@ pub struct PrimaveraTaskProperties {
         with = "dates::optional"
     )]
     pub secondary_constraint_date: Option<chrono::NaiveDateTime>,
+    /// Gets the original or planned duration -- the total working time from the task planned start date to the planned finish date.
+    #[serde(
+        rename = "plannedDuration",
+        alias = "PlannedDuration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub planned_duration: Option<String>,
 }
 
 /// PrimaveraProperties response.
@@ -6603,7 +6636,7 @@ impl std::fmt::Display for RecurrencePattern {
 /// Represents the details of a recurring task in a project.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct RecurringInfo {
-    /// Represents a recurrence pattern of the recurring task. Can be one of the values of  enum.
+    /// Represents a recurrence pattern of the recurring task. Can be one of the values of RecurrencePattern enum.
     #[serde(
         rename = "recurrencePattern",
         alias = "RecurrencePattern",
@@ -6628,7 +6661,7 @@ pub struct RecurringInfo {
         with = "dates::optional"
     )]
     pub end_date: Option<chrono::NaiveDateTime>,
-    /// Specifies the duration for one occurrence of the recurring task. the instance of  class.
+    /// Specifies the duration for one occurrence of the recurring task. the instance of Duration class.
     #[serde(
         rename = "duration",
         alias = "Duration",
@@ -6684,14 +6717,14 @@ pub struct RecurringInfo {
         skip_serializing_if = "Option::is_none"
     )]
     pub monthly_use_ordinal_day: Option<bool>,
-    /// Specifies an ordinal number of the monthly recurrence pattern. Can be one of the values of  enum.
+    /// Specifies an ordinal number of the monthly recurrence pattern. Can be one of the values of OrdinalNumber enum.
     #[serde(
         rename = "monthlyOrdinalNumber",
         alias = "MonthlyOrdinalNumber",
         skip_serializing_if = "Option::is_none"
     )]
     pub monthly_ordinal_number: Option<OrdinalNumber>,
-    /// Specifies a day of the monthly recurrence pattern when using ordinal day. Can be one of the values of  enum.
+    /// Specifies a day of the monthly recurrence pattern when using ordinal day. Can be one of the values of DayOfWeek enum.
     #[serde(
         rename = "monthlyOrdinalDay",
         alias = "MonthlyOrdinalDay",
@@ -6735,21 +6768,21 @@ pub struct RecurringInfo {
         with = "dates::optional"
     )]
     pub yearly_date: Option<chrono::NaiveDateTime>,
-    /// Specifies an ordinal number of the yearly recurrence pattern. Can be one of the values of  enum.
+    /// Specifies an ordinal number of the yearly recurrence pattern. Can be one of the values of OrdinalNumber enum.
     #[serde(
         rename = "yearlyOrdinalNumber",
         alias = "YearlyOrdinalNumber",
         skip_serializing_if = "Option::is_none"
     )]
     pub yearly_ordinal_number: Option<OrdinalNumber>,
-    /// Specifies a weekday of the yearly recurrence pattern when using ordinal day. Can be one of the values of  enum.
+    /// Specifies a weekday of the yearly recurrence pattern when using ordinal day. Can be one of the values of DayOfWeek enum.
     #[serde(
         rename = "yearlyOrdinalDay",
         alias = "YearlyOrdinalDay",
         skip_serializing_if = "Option::is_none"
     )]
     pub yearly_ordinal_day: Option<DayOfWeek>,
-    /// Specifies a month of the yearly recurrence pattern when using ordinal day. Can be one of the values of  enum.
+    /// Specifies a month of the yearly recurrence pattern when using ordinal day. Can be one of the values of Month enum.
     #[serde(
         rename = "yearlyOrdinalMonth",
         alias = "YearlyOrdinalMonth",
@@ -6901,7 +6934,7 @@ pub struct Resource {
         skip_serializing_if = "Option::is_none"
     )]
     pub windows_user_account: Option<String>,
-    /// The type of a workgroup to which a resource belongs.  type.
+    /// The type of a workgroup to which a resource belongs. WorkGroupType type.
     #[serde(
         rename = "workgroup",
         alias = "Workgroup",
@@ -8453,7 +8486,7 @@ pub struct Task {
         skip_serializing_if = "Option::is_none"
     )]
     pub external_task_project: Option<String>,
-    /// If a task is an external task the property contains the task's external Id.  type.
+    /// If a task is an external task the property contains the task's external Id. Int32 type.
     #[serde(
         rename = "externalId",
         alias = "ExternalId",
@@ -8939,7 +8972,7 @@ pub struct Task {
         skip_serializing_if = "Option::is_none"
     )]
     pub hyperlink_address: Option<String>,
-    /// The specific location in a document in a hyperlink associated with a task.  type.
+    /// The specific location in a document in a hyperlink associated with a task. String type.
     #[serde(
         rename = "hyperlinkSubAddress",
         alias = "HyperlinkSubAddress",
@@ -9838,6 +9871,18 @@ impl std::fmt::Display for Timescale {
     }
 }
 
+/// Represents the body of a request that updates a VBA module.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct UpdateVbaModuleRequest {
+    /// The new source code
+    #[serde(
+        rename = "sourceCode",
+        alias = "SourceCode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_code: Option<String>,
+}
+
 /// Represents a lookup value of an extended attribute.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct Value {
@@ -9903,6 +9948,13 @@ pub struct VbaModule {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_code: Option<String>,
+    /// Gets the type of the module.
+    #[serde(
+        rename = "type",
+        alias = "Type",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub type_: Option<VbaModuleType>,
 }
 
 /// The attribute of the VbaModule object
@@ -9918,6 +9970,53 @@ pub struct VbaModuleAttribute {
         skip_serializing_if = "Option::is_none"
     )]
     pub value: Option<String>,
+}
+
+/// VbaModule response.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct VbaModuleResponse {
+    /// Response status code
+    #[serde(
+        rename = "code",
+        alias = "Code",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub code: Option<i32>,
+    /// Response status
+    #[serde(
+        rename = "status",
+        alias = "Status",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub status: Option<String>,
+    /// VbaModule DTO.
+    #[serde(
+        rename = "module",
+        alias = "Module",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub module: Option<VbaModule>,
+}
+
+/// Specifies the type of a module in a VBA project.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum VbaModuleType {
+    DocumentModule,
+    ProceduralModule,
+    ClassModule,
+    DesignerModule,
+}
+
+impl std::fmt::Display for VbaModuleType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let value = match self {
+            VbaModuleType::DocumentModule => "DocumentModule",
+            VbaModuleType::ProceduralModule => "ProceduralModule",
+            VbaModuleType::ClassModule => "ClassModule",
+            VbaModuleType::DesignerModule => "DesignerModule",
+        };
+        write!(f, "{}", value)
+    }
 }
 
 /// Represents VbaProject
@@ -11750,11 +11849,84 @@ pub struct PutTaskLinkRequest {
     pub file_name: Option<String>,
 }
 
+/// Request model for the [`TasksApi::clear_vba`](crate::TasksApi::clear_vba) operation.
+#[derive(Debug, Clone)]
+pub struct ClearVbaRequest {
+    /// The name of the file
+    pub name: String,
+    /// Optional output file name
+    pub file_name: Option<String>,
+    /// The folder storage
+    pub folder: Option<String>,
+    /// The document storage.
+    pub storage: Option<String>,
+}
+
+/// Request model for the [`TasksApi::delete_vba_module`](crate::TasksApi::delete_vba_module) operation.
+#[derive(Debug, Clone)]
+pub struct DeleteVbaModuleRequest {
+    /// The name of the file
+    pub name: String,
+    /// The module name or index
+    pub module: String,
+    /// Optional output file name
+    pub file_name: Option<String>,
+    /// The folder storage
+    pub folder: Option<String>,
+    /// The document storage.
+    pub storage: Option<String>,
+}
+
+/// Request model for the [`TasksApi::get_vba_module`](crate::TasksApi::get_vba_module) operation.
+#[derive(Debug, Clone)]
+pub struct GetVbaModuleRequest {
+    /// The name of the file
+    pub name: String,
+    /// The module name or index
+    pub module: String,
+    /// The folder storage
+    pub folder: Option<String>,
+    /// The document storage.
+    pub storage: Option<String>,
+}
+
 /// Request model for the [`TasksApi::get_vba_project`](crate::TasksApi::get_vba_project) operation.
 #[derive(Debug, Clone)]
 pub struct GetVbaProjectRequest {
     /// The name of the file
     pub name: String,
+    /// The folder storage
+    pub folder: Option<String>,
+    /// The document storage.
+    pub storage: Option<String>,
+}
+
+/// Request model for the [`TasksApi::post_vba_module`](crate::TasksApi::post_vba_module) operation.
+#[derive(Debug, Clone)]
+pub struct PostVbaModuleRequest {
+    /// The name of the file
+    pub name: String,
+    /// The module creation request
+    pub module: CreateVbaModuleRequest,
+    /// Optional output file name
+    pub file_name: Option<String>,
+    /// The folder storage
+    pub folder: Option<String>,
+    /// The document storage.
+    pub storage: Option<String>,
+}
+
+/// Request model for the [`TasksApi::put_vba_module`](crate::TasksApi::put_vba_module) operation.
+#[derive(Debug, Clone)]
+pub struct PutVbaModuleRequest {
+    /// The name of the file
+    pub name: String,
+    /// The module name or index
+    pub module: String,
+    /// The module update request
+    pub update_request: UpdateVbaModuleRequest,
+    /// Optional output file name
+    pub file_name: Option<String>,
     /// The folder storage
     pub folder: Option<String>,
     /// The document storage.
@@ -12120,6 +12292,7 @@ pub(crate) static JSON_FIELD_NAMES: &[(&str, &str)] = &[
     ("message", "message"),
     ("milestone", "milestone"),
     ("modifieddate", "modifiedDate"),
+    ("module", "module"),
     ("modules", "modules"),
     ("month", "month"),
     ("monthday", "monthDay"),
@@ -12143,7 +12316,7 @@ pub(crate) static JSON_FIELD_NAMES: &[(&str, &str)] = &[
     ("outlinecodes", "outlineCodes"),
     ("outlinelevel", "outlineLevel"),
     ("outlinenumber", "outlineNumber"),
-    ("overallocated", "overAllocated"),
+    ("overallocated", "overallocated"),
     ("overtimecost", "overtimeCost"),
     ("overtimerate", "overtimeRate"),
     ("overtimerateformat", "overtimeRateFormat"),
@@ -12163,6 +12336,7 @@ pub(crate) static JSON_FIELD_NAMES: &[(&str, &str)] = &[
     ("phonetics", "phonetics"),
     ("phoneticsalias", "phoneticsAlias"),
     ("physicalpercentcomplete", "physicalPercentComplete"),
+    ("plannedduration", "plannedDuration"),
     ("pollinginterval", "pollingInterval"),
     ("predecessors", "predecessors"),
     ("predecessoruid", "predecessorUid"),
