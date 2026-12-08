@@ -1,3 +1,7 @@
 /target
 Cargo.lock
 testConfig.json
+
+# Editor/IDE local settings and caches
+/.vscode/
+/.idea/

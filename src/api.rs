@@ -3190,6 +3190,95 @@ impl TasksApi {
         invoke_json::<TaskLinkResponse>(&self.ctx, api_request).await
     }
 
+    /// Clears all VBA macros from the project.
+    pub async fn clear_vba(&self, request: ClearVbaRequest) -> Result<AsposeResponse, Error> {
+        let mut path = "/tasks/{name}/vbaproject".to_string();
+        path = path.replace(concat!("{", "name", "}"), &request.name.to_string());
+        let mut query: Vec<(String, String)> = Vec::new();
+        add_query_param(
+            &mut path,
+            &mut query,
+            "fileName",
+            request.file_name.as_ref().map(|value| value.to_string()),
+        );
+        add_query_param(
+            &mut path,
+            &mut query,
+            "folder",
+            request.folder.as_ref().map(|value| value.to_string()),
+        );
+        add_query_param(
+            &mut path,
+            &mut query,
+            "storage",
+            request.storage.as_ref().map(|value| value.to_string()),
+        );
+
+        let api_request = ApiRequest::new(http_method("Delete"), path, query);
+
+        invoke_json::<AsposeResponse>(&self.ctx, api_request).await
+    }
+
+    /// Deletes a VBA module.
+    pub async fn delete_vba_module(
+        &self,
+        request: DeleteVbaModuleRequest,
+    ) -> Result<AsposeResponse, Error> {
+        let mut path = "/tasks/{name}/vbaproject/modules/{module}".to_string();
+        path = path.replace(concat!("{", "name", "}"), &request.name.to_string());
+        path = path.replace(concat!("{", "module", "}"), &request.module.to_string());
+        let mut query: Vec<(String, String)> = Vec::new();
+        add_query_param(
+            &mut path,
+            &mut query,
+            "fileName",
+            request.file_name.as_ref().map(|value| value.to_string()),
+        );
+        add_query_param(
+            &mut path,
+            &mut query,
+            "folder",
+            request.folder.as_ref().map(|value| value.to_string()),
+        );
+        add_query_param(
+            &mut path,
+            &mut query,
+            "storage",
+            request.storage.as_ref().map(|value| value.to_string()),
+        );
+
+        let api_request = ApiRequest::new(http_method("Delete"), path, query);
+
+        invoke_json::<AsposeResponse>(&self.ctx, api_request).await
+    }
+
+    /// Returns VBA module by name or index.
+    pub async fn get_vba_module(
+        &self,
+        request: GetVbaModuleRequest,
+    ) -> Result<VbaModuleResponse, Error> {
+        let mut path = "/tasks/{name}/vbaproject/modules/{module}".to_string();
+        path = path.replace(concat!("{", "name", "}"), &request.name.to_string());
+        path = path.replace(concat!("{", "module", "}"), &request.module.to_string());
+        let mut query: Vec<(String, String)> = Vec::new();
+        add_query_param(
+            &mut path,
+            &mut query,
+            "folder",
+            request.folder.as_ref().map(|value| value.to_string()),
+        );
+        add_query_param(
+            &mut path,
+            &mut query,
+            "storage",
+            request.storage.as_ref().map(|value| value.to_string()),
+        );
+
+        let api_request = ApiRequest::new(http_method("Get"), path, query);
+
+        invoke_json::<VbaModuleResponse>(&self.ctx, api_request).await
+    }
+
     /// Returns VBA project.
     pub async fn get_vba_project(
         &self,
@@ -3214,6 +3303,73 @@ impl TasksApi {
         let api_request = ApiRequest::new(http_method("Get"), path, query);
 
         invoke_json::<VbaProjectResponse>(&self.ctx, api_request).await
+    }
+
+    /// Adds a new VBA module.
+    pub async fn post_vba_module(
+        &self,
+        request: PostVbaModuleRequest,
+    ) -> Result<VbaModuleResponse, Error> {
+        let mut path = "/tasks/{name}/vbaproject/modules".to_string();
+        path = path.replace(concat!("{", "name", "}"), &request.name.to_string());
+        let mut query: Vec<(String, String)> = Vec::new();
+        add_query_param(
+            &mut path,
+            &mut query,
+            "fileName",
+            request.file_name.as_ref().map(|value| value.to_string()),
+        );
+        add_query_param(
+            &mut path,
+            &mut query,
+            "folder",
+            request.folder.as_ref().map(|value| value.to_string()),
+        );
+        add_query_param(
+            &mut path,
+            &mut query,
+            "storage",
+            request.storage.as_ref().map(|value| value.to_string()),
+        );
+
+        let api_request = ApiRequest::new(http_method("Post"), path, query)
+            .with_body(serde_json::to_value(request.module).map_err(Error::Serialization)?);
+
+        invoke_json::<VbaModuleResponse>(&self.ctx, api_request).await
+    }
+
+    /// Updates a VBA module's source code.
+    pub async fn put_vba_module(
+        &self,
+        request: PutVbaModuleRequest,
+    ) -> Result<VbaModuleResponse, Error> {
+        let mut path = "/tasks/{name}/vbaproject/modules/{module}".to_string();
+        path = path.replace(concat!("{", "name", "}"), &request.name.to_string());
+        path = path.replace(concat!("{", "module", "}"), &request.module.to_string());
+        let mut query: Vec<(String, String)> = Vec::new();
+        add_query_param(
+            &mut path,
+            &mut query,
+            "fileName",
+            request.file_name.as_ref().map(|value| value.to_string()),
+        );
+        add_query_param(
+            &mut path,
+            &mut query,
+            "folder",
+            request.folder.as_ref().map(|value| value.to_string()),
+        );
+        add_query_param(
+            &mut path,
+            &mut query,
+            "storage",
+            request.storage.as_ref().map(|value| value.to_string()),
+        );
+
+        let api_request = ApiRequest::new(http_method("Put"), path, query)
+            .with_body(serde_json::to_value(request.update_request).map_err(Error::Serialization)?);
+
+        invoke_json::<VbaModuleResponse>(&self.ctx, api_request).await
     }
 
     /// Create table text style in specified view.
