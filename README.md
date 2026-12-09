@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/api-v3.0-lightgrey) [![crates.io](https://img.shields.io/crates/v/aspose-tasks-cloud)](https://crates.io/crates/aspose-tasks-cloud) [![docs.rs](https://img.shields.io/docsrs/aspose-tasks-cloud)](https://docs.rs/aspose-tasks-cloud) [![GitHub license](https://img.shields.io/github/license/aspose-tasks-cloud/aspose-tasks-cloud-rust)](LICENSE)
+![](https://img.shields.io/badge/api-v3.0-lightgrey) [![crates.io](https://img.shields.io/crates/v/aspose-tasks-cloud)](https://crates.io/crates/aspose-tasks-cloud) [![docs.rs](https://img.shields.io/docsrs/aspose-tasks-cloud)](https://docs.rs/aspose-tasks-cloud) [![GitHub license](https://img.shields.io/github/license/aspose-tasks-cloud/Aspose.Tasks-Cloud-SDK-for-Rust)](LICENSE)
 
 # Manipulate MS Project Files in Rust via Cloud REST API
 
@@ -101,7 +101,7 @@ cargo test
 
 | .NET | PHP | Python| Node.js | Go | Rust |
 |---|---|---|---|---|---|
-| [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-dotnet) |[GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-php) | [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-python) | [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-node) |[GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-go)| [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-rust) |
+| [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-dotnet) |[GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-php) | [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-python) | [GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-node) |[GitHub](https://github.com/aspose-tasks-cloud/aspose-tasks-cloud-go)| [GitHub](https://github.com/aspose-tasks-cloud/Aspose.Tasks-Cloud-SDK-for-Rust) |
 | [NuGet](https://www.nuget.org/packages/Aspose.tasks-Cloud/)| [Composer](https://packagist.org/packages/aspose/tasks-cloud-php) | [PIP](https://pypi.org/project/aspose-tasks-cloud/) | [NPM](https://www.npmjs.com/package/@asposecloud/aspose-tasks-cloud) | [Go.Dev](https://pkg.go.dev/github.com/aspose-tasks-cloud/aspose-tasks-cloud-go/) | [crates.io](https://crates.io/crates/aspose-tasks-cloud) · [docs.rs](https://docs.rs/aspose-tasks-cloud) |
 
 [Product Page](https://products.aspose.cloud/tasks/rust) | [Documentation](https://docs.aspose.cloud/display/taskscloud/Home) | [API Reference](https://apireference.aspose.cloud/tasks/) | [Blog](https://blog.aspose.cloud/category/tasks/) | [Free Support](https://forum.aspose.cloud/c/tasks) | [Free Trial](https://dashboard.aspose.cloud/#/apps)
