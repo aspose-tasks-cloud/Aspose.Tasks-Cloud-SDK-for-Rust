@@ -39,7 +39,7 @@ Register an account at [Aspose Cloud Dashboard](https://dashboard.aspose.cloud/#
 
 ```toml
 [dependencies]
-aspose-tasks-cloud = "26.11"
+aspose-tasks-cloud = "26.12"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

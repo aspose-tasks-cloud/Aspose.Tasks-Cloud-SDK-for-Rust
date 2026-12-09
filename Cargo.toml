@@ -1,6 +1,6 @@
 [package]
 name = "aspose-tasks-cloud"
-version = "26.11.0"
+version = "26.12.0"
 edition = "2021"
 # The lowest toolchain the published crate is guaranteed to build with. It is
 # inherited from the dependency graph (icu_* / idna / encoding_rs need 1.88).
